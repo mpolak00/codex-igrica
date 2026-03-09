@@ -1,0 +1,166 @@
+﻿:root {
+  --bg-top: #0f172a;
+  --bg-bottom: #1d4ed8;
+  --panel: rgba(15, 23, 42, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --text: #eff6ff;
+  --muted: #bfdbfe;
+  --accent: #facc15;
+  --button: #22c55e;
+  --button-hover: #16a34a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(250, 204, 21, 0.18), transparent 30%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.layout {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: 320px minmax(300px, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.panel,
+.game-shell {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.32);
+}
+
+.panel {
+  padding: 28px;
+}
+
+.eyebrow,
+.label,
+.help {
+  color: var(--muted);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.intro {
+  margin: 0 0 24px;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stats div {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+strong {
+  font-size: 1.8rem;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: var(--button);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  background: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+.game-shell {
+  position: relative;
+  padding: 18px;
+  display: grid;
+  place-items: center;
+}
+
+canvas {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #020617, #0f172a 60%, #082f49);
+}
+
+.overlay {
+  position: absolute;
+  inset: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 6, 23, 0.72);
+  border-radius: 18px;
+}
+
+.overlay-card {
+  text-align: center;
+  padding: 28px;
+}
+
+.overlay-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    order: 2;
+  }
+
+  .game-shell {
+    order: 1;
+  }
+}

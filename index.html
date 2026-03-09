@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Stars</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel">
+      <p class="eyebrow">Mini Game</p>
+      <h1>Catch the Stars</h1>
+      <p class="intro">
+        Move left and right, catch the falling stars, and avoid the red bombs.
+      </p>
+      <div class="stats">
+        <div>
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="label">Lives</span>
+          <strong id="lives">3</strong>
+        </div>
+      </div>
+      <p class="help">Controls: Left Arrow, Right Arrow, A, D</p>
+      <button id="restartButton" type="button">Restart Game</button>
+    </section>
+
+    <section class="game-shell">
+      <canvas id="gameCanvas" width="420" height="620" aria-label="Game area"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <p class="overlay-title">Game Over</p>
+          <p id="finalScore">Final score: 0</p>
+          <button id="playAgainButton" type="button">Play Again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
